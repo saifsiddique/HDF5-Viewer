@@ -93,7 +93,10 @@ class HDF5Viewer(QtWidgets.QMainWindow):
                 self.populate_tree(item, child_item)
             elif isinstance(item, h5py.Dataset):
                 child_item.setText(1, "Dataset")
-                child_item.setText(2, str(item.shape))
+                if item.shape == ():
+                    child_item.setText(2, str(item[()]))  # Display scalar value
+                else:
+                    child_item.setText(2, str(item.shape))
 
     def handle_double_click(self, item, column):
         path = self.get_path_from_item(item)
